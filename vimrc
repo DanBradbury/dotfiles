@@ -1,218 +1,158 @@
-set nocompatible              " be iMproved, required
-filetype off                  " required
-" set the runtime path to include Vundle and initialize
-set rtp+=~/.vim/bundle/Vundle.vim
-call vundle#begin()
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-"                                 Vim Plugins
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-Plugin 'DanBradbury/ale'
-Plugin 'ubaldot/vim9-conversion-aid'
-Plugin 'lacygoill/vim9-syntax'
-Plugin 'jessepav/vim-boxdraw'
-Plugin 'junegunn/vader.vim'
-Plugin 'VundleVim/Vundle.vim'
-"Plugin 'DanBradbury/colorful-windows.vim'
-Plugin 'DanBradbury/modes.vim'
-Plugin 'DanBradbury/github-actions.vim'
-Plugin 'DanBradbury/copilot-chat.vim'
-Plugin 'DanBradbury/vim-plan'
-Plugin 'mtth/scratch.vim'
-Plugin 'DanBradbury/vim-poi'
-Plugin 'tyru/open-browser.vim'
-Plugin 'tyru/open-browser-github.vim'
-Plugin 'scrooloose/nerdcommenter'
-Plugin 'lsdr/monokai'
-Plugin 'altercation/vim-colors-solarized'
-Plugin 'bronson/vim-trailing-whitespace'
-Plugin 'chrisbra/csv.vim'
-Plugin 'godlygeek/tabular'
-Plugin 'kien/ctrlp.vim'
-Plugin 'majutsushi/tagbar'
-Plugin 'mileszs/ack.vim'
-Plugin 'rking/ag.vim'
-Plugin 'scrooloose/nerdtree'
-Plugin 'tomasr/molokai'
-Plugin 'jaxbot/semantic-highlight.vim'
-Plugin 'airblade/vim-gitgutter'
-Plugin 'vim-test/vim-test'
-Plugin 'tpope/vim-dispatch'
-Plugin 'iamcco/markdown-preview.nvim'
-Plugin 'kchmck/vim-coffee-script'
+vim9script
 
-call vundle#end()
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-"                                 Vim Configurations
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-filetype plugin indent on
+source $VIMRUNTIME/mswin.vim
+
+# Packview plugin manager
+execute 'set runtimepath^=' .. fnameescape('C:/Users/bri/Documents/GitHub/packview.vim')
+g:packview_dev_path = 'C:/Users/bri/Documents/GitHub'
+g:packview_lock = expand('~/vimfiles/packview.json.lock')
+g:packview_plugins = [
+  {repo: 'voldikss/vim-floaterm'},
+  {repo: 'DanBradbury/github-actions.vim'},
+  {repo: 'DanBradbury/copilot-chat.vim'},
+  {repo: 'DanBradbury/bluloco.vim'},
+  {repo: 'rhysd/clever-f.vim'},
+  {repo: 'junegunn/vader.vim'},
+  {repo: 'mtth/scratch.vim'},
+  {repo: 'bling/vim-airline'},
+  {repo: 'DanBradbury/vim-poi'},
+  {repo: 'scrooloose/nerdcommenter'},
+  {repo: 'lsdr/monokai'},
+  {repo: 'altercation/vim-colors-solarized'},
+  {repo: 'bronson/vim-trailing-whitespace'},
+  {repo: 'mattn/gist-vim'},
+  {repo: 'scrooloose/nerdtree'},
+  {repo: 'tomasr/molokai'},
+  {repo: 'tpope/vim-dispatch'},
+  {repo: 'tpope/vim-abolish'},
+  {repo: 'tpope/vim-endwise'},
+  {repo: 'tpope/vim-eunuch'},
+  {repo: 'tpope/vim-fugitive'},
+  {repo: 'tpope/vim-repeat'},
+  {repo: 'tpope/vim-speeddating'},
+  {repo: 'tpope/vim-unimpaired'},
+  {repo: 'tpope/vim-vividchalk'},
+  {repo: 'tpope/vim-surround'},
+  {repo: 'junegunn/goyo.vim'},
+  {repo: 'airblade/vim-gitgutter'},
+  {repo: 'DanBradbury/pland.vim'},
+  {repo: 'DanBradbury/prettyview.vim'},
+  {repo: 'DanBradbury/tokyonight.vim', dev: true},
+  {repo: 'ycm/poplar.vim', dev: true},
+  {repo: 'DanBradbury/herdr.vim', dev: true},
+  {repo: 'DanBradbury/obsidian.vim', dev: true},
+  {repo: 'DanBradbury/chess.vim', dev: true},
+  {repo: 'Petesta/pureline', dev: true},
+]
+
+g:obsidian_vault = 'C:/Users/bri/Documents/coding'
+g:statusline_config = {
+  theme: 'native',
+  options: {
+    icons: 'nerdfont',
+    separators: 'round',
+  },
+}
+
+def ApplyPluginColors(name: string)
+  var scheme = name
+  if scheme ==# 'atom-dark' && empty(globpath(&runtimepath, 'colors/atom-dark.vim'))
+    scheme = 'bluloco'
+  endif
+  try
+    execute 'colorscheme ' .. scheme
+  catch /E954:/
+    autocmd packview_startup VimEnter * ++once ApplyPluginColors('default')
+  endtry
+enddef
+augroup packview_startup
+  autocmd!
+augroup END
+
+###############################################################################
+#                                 Vim Configurations
+###############################################################################
 filetype plugin on
 au! FileType haml set noet
-set vb                                                    " don't ring my fucking bell!
-set hidden                                                " don't unload buffer when switching away
-set modeline                                              " allow per-file settings via modeline
-set exrc                                                  " enable per-directory .vimrc files
-set secure                                                " disable unsafe commands in local .vimrc files
-set encoding=utf-8 fileencoding=utf-8 termencoding=utf-8  " saving and encoding
-set nobackup nowritebackup noswapfile autoread            " no backup or swap
-set hlsearch incsearch ignorecase smartcase               " search
-set wildmenu                                              " completion
-set backspace=indent,eol,start                            " sane backspace
-set mouse=a                                               " enable mouse for all modes settings
-set nomousehide                                           " don't hide the mouse cursor while typing
-set mousemodel=popup                                      " right-click pops up context menu
-set ruler                                                 " show cursor position in status bar
-" set relativenumber                                        " show relative line numbers
-set number                                                " show absolute line number of the current line
-"set nofoldenable                                          " I fucking hate code folding
-set scrolloff=10                                          " scroll the window so we can always see 10 lines around the cursor
-set textwidth=999                                         " show a vertical line at the 79th character
-set cursorline                                            " highlight the current line
-set cursorcolumn                                          " highlight the current line
-set printoptions=paper:letter                             " use letter as the print output format
-set guioptions-=T                                         " turn off GUI toolbar (icons)
-set guioptions-=r                                         " turn off GUI right scrollbar
-set guioptions-=L                                         " turn off GUI left scrollbar
-set winaltkeys=no                                         " turn off stupid fucking alt shortcuts
-set laststatus=2                                          " always show status bar
-set guioptions+=m
-let &guifont="FiraCode Nerd Font"
-" check the parent directories for tags, too.
-set tags+=./tags,../tags,../../tags,../../../tags,../../../../tags
-set tags+=../../../../../tags,../../../../../../tags,../../../../../../../tags
-set tags+=../../../../../../../../tags,../../../../../../../../../tags
-au BufNewFile,BufReadPost *.md set filetype=markdown
-let g:markdown_fenced_languages = ['coffee', 'css', 'erb=eruby', 'javascript', 'js=javascript', 'json=javascript', 'ruby', 'sass', 'xml', 'html']
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-"                                 Vim Plugin Configurations
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-vnoremap <Leader>h :PoiLines<CR>
-nnoremap <Leader>h :PoiLine<CR>
-nnoremap <Leader>hc :PoiClear<CR>
-let g:poi_colors = ['yellow', 'black', '#18453b', '#fce122' ]
+set guifont=Hack_Nerd_Font_Mono:h9:cANSI:qDRAFT
+set hidden                                                # don't unload buffer when switching away
+set exrc                                                  # enable per-directory .vimrc files
+set secure                                                # disable unsafe commands in local .vimrc files
+set encoding=utf-8 fileencoding=utf-8 termencoding=utf-8  # saving and encoding
+set nobackup nowritebackup noswapfile autoread            # no backup or swap
+set ignorecase smartcase                                  # search
+set nomousehide                                           # don't hide the mouse cursor while typing
+set mousemodel=popup                                      # right-click pops up context menu
+set ruler                                                 # show cursor position in status bar
+set number                                                # show absolute line number of the current line
+set nofoldenable                                          # I fucking hate code folding
+set scrolloff=10                                          # scroll the window so we can always see 10 lines around the cursor
+set cursorline                                            # highlight the current line
+set cursorcolumn                                          # highlight the current line
+set guioptions-=T                                         # turn off GUI toolbar (icons)
+set guioptions-=r                                         # turn off GUI right scrollbar
+set guioptions-=L                                         # turn off GUI left scrollbar
+set winaltkeys=no                                         # turn off stupid fucking alt shortcuts
+set laststatus=3                                          # always show status bar
 
-let g:scratch_autohide = 0
-" " Color name (:help gui-colors) or RGB color
-let g:limelight_conceal_guifg = 'DarkGray'
-let g:limelight_conceal_guifg = '#777777'
-" " Default: 0.5
-let g:limelight_default_coefficient = 0.7
-let g:airline#extensions#tabline#enabled = 1
-let g:airline_theme='goducks'
-"https://github.com/mnpk/vim-jira-complete
-let g:jiracomplete_url = 'https://ringrevenue.atlassian.net'
-let g:jiracomplete_username = 'dbradbury'
-let g:jiracomplete_auth = $JIRA_PASS
-let g:jira_team_name = 'earlybirds'
-let g:jira_current_sprint = '80'
-"https://github.com/janx/vim-rubytest
-" UNCOMMENT FOR RUNNING TESTS FOR WORK
-let g:rubytest_cmd_test = "ruby %p"
-let g:rubytest_cmd_testcase = "ruby %p -n '/%c/'"
-" NERDTree
-let NERDTreeWinPos='left'
-let NERDTreeQuitOnOpen=1
-let g:UltiSnipsExpandTrigger="<c-u>"
-let g:UltiSnipsJumpForwardTrigger="<c-b>"
-let g:UltiSnipsJumpBackwardTrigger="<c-z>"
+###############################################################################
+#                                 Vim Plugin Configurations
+###############################################################################
+g:poi_colors = ['yellow', 'black', '#18453b', '#fce122' ]
 
-" If you want :UltiSnipsEdit to split your window.
-let g:UltiSnipsEditSplit="vertical"
-
-let test#python#runner="pyunit"
-"let test#python#runner="nose2"
-"let test#python#runner="pytest"
-let test#strategy="dispatch"
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-"                                 Vim Apperance & Formatting
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+g:scratch_autohide = 0
+# " Color name (:help gui-colors) or RGB color
+g:limelight_conceal_guifg = 'DarkGray'
+g:limelight_conceal_guifg = '#777777'
+# " Default: 0.5
+g:limelight_default_coefficient = 0.7
+g:airline#extensions#tabline#enabled = 1
+g:airline_theme = 'goducks'
+###############################################################################
+#                                 Vim Apperance & Formatting
+###############################################################################
 syntax on
-let g:solarized_termcolors=256
-
 if has("gui_running")
-  colorscheme molokai
-else
-  "colorscheme molokai
+  # colorscheme molokai
   set background=dark
-  colorscheme solarized
-  "colorscheme summerfruit256
+  autocmd packview_startup VimEnter * ++once ApplyPluginColors('tokyonight')
+else
+  autocmd packview_startup VimEnter * ++once ApplyPluginColors('atom-dark')
+  # colorscheme summerfruit256
 endif
-set t_Co=256 " 256 colors in terminal
 filetype plugin indent on
 set shiftwidth=2 tabstop=2 softtabstop=2 expandtab autoindent
-autocmd filetype c,asm,python setlocal shiftwidth=4 tabstop=4 softtabstop=4
-" Makefile no expandtab
+autocmd filetype c,asm,python,gml setlocal shiftwidth=4 tabstop=4 softtabstop=4 autoindent
+# Makefile no expandtab
 autocmd FileType make setlocal noexpandtab
 set splitbelow
 set splitright
 
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-"                                 Vim Mappings
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" middle-click paste
+###############################################################################
+#                                 Vim Mappings
+###############################################################################
+# middle-click paste
 map! <S-Insert> <MiddleMouse>
 inoremap jk <esc>
 noremap <Leader>cd :lcd %:h<CR>:pwd<CR>
-noremap <Leader>ct :!ctags -R .<CR><CR>
-noremap <Leader>cf :CommandTFlush<CR>
-noremap <Leader>bd :1,999bd<CR>:NERDTree<CR>:NERDTree<CR>
 noremap <silent> cp :let @+ = expand("%")<CR>
 noremap ' `
 map <Space> <Leader>
-nnoremap <leader>v :split $MYVIMRC<CR>
-"if has("autocmd")
-    "autocmd bufwritepost .vimrc source $MYVIMRC
-"endif
+nnoremap <leader>v :vsplit $MYVIMRC<CR>
 map <S-Left> <C-w><
 map <S-Down> <C-w>-
 map <S-Up> <C-w>+
 map <S-Right> <C-w>>
-map <Leader>b :normal o binding.pry<CR>
-"quickly preview items while in nerdtree
-"map <Leader>m mq
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-"                                 Vim Plugin Mappings
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-map <Leader>v :Vader<CR>
-let g:gitgutter_max_signs=5000
-" ruby testing mappings
-map <leader>rc "ayi"
-map <Leader>R :TestNearest<CR>
-map <Leader>r :TestLast<CR>
-"map <Leader>R :call SelectandRun()<CR>
-"map <Leader>rl :call RerunLastTest()<CR>
-"map <Leader>L <Plug>RubyTestRunLast
-map <Leader>Z :Dispatch ruby % -n /'<C-R>a'/<CR>
-"map <Leader>R :Dispatch ruby -I"lib:test" '%' -n /'<C-R>a'/<CR>
-" UNCOMMENT THE LINE BELOW TO MAKE RUBY TESTS RUN
-"map <Leader>r :Dispatch ruby %<CR>
-"map <Leader>r :Dispatch rspec %<CR>
-
-
-"github related mappings
+g:gitgutter_max_signs = 5000
 map <Leader>op :OpenGithubPullReq<CR><CR>
 map <Leader>og :OpenGithubFile<CR><CR>
-
 map <Leader>W :FixWhitespace<CR>
-"map <Leader>] @:
 map <Leader>= yypVr=
 map <Leader>- yypVr-
 map <Leader>s :sort<CR>
-map <Leader>ji :!ruby "/Users/danielbradbury/Documents/Invoca/open_jira.rb"<CR>
 map <Leader>ag :Ag
-"map <Leader>a :normal "+yaw<CR>
-map <Leader>ms :mksession!<CR>:xa<CR>
-map <Leader>af :Ag<MiddleMouse><CR>
-"TRYING TO FIGURE OUT WHICH ONE I LIKE MORE :D
-"map <Leader>mf :Ag "def<MiddleMouse>"<CR>
-"map <Leader>mg :Ag "def<MiddleMouse>"<CR>
 map <Leader>x 500x
-"map <Leader>h 500h
-map <Leader>s :SemanticHighlight<CR>
 map <Leader>S :Scratch<CR>
-map <Leader>t :CtrlP<CR>
-map <Leader>tm :CtrlP<CR>models/
-map <Leader>tv :CtrlP<CR>views/
-map <Leader>tco :CtrlP<CR>controllers/
 map <Leader>c :copen<CR>
 map <Leader>cq :cclose<CR>
 map <Leader>fi :Goyo<CR>
@@ -221,62 +161,45 @@ map <Leader>[ gT
 map <Leader>] gt
 map <Leader>{ :execute "tabmove" tabpagenr() - 2 <CR>
 map <Leader>} :execute "tabmove" tabpagenr() <CR>
-map <Leader>gb :Gblame<CR>
-"map <Leader>md :%! /Users/danielbradbury/bin/Markdown.pl --html4tags<CR>
 map <Leader>q :q<CR>
 map <Leader>w :w<CR>
 map <Leader>m0 :tabm0<CR>
 map <Leader>m1 :tabm1<CR>
 map <Leader>nt :tabedit %<CR>
-" das MVC
-noremap <Leader>gm :Emodel<CR>
-noremap <Leader>gv :Eview<CR>
-noremap <Leader>gc :Econtroller<CR>
 
 noremap <Leader>bd :set bg=dark<CR>
 noremap <Leader>bl :set bg=light<CR>
 
-" move between windows with M-hjkl (urxvt then gvim)
+# move between windows with M-hjkl (urxvt then gvim)
  noremap <Esc>h <C-w>h
  noremap <Esc>j <C-w>j
  noremap <Esc>k <C-w>k
  noremap <Esc>l <C-w>l
 
-" create windows with ease
+# create windows with ease
 noremap <Leader>l <C-w>v
 noremap <Leader>j <C-w>s
 
-"move around with ease
+# move around with ease
 noremap <D-j> 20j
 noremap <D-k> 20k
-
-" jump 5 lines with C-jk
 noremap <C-j> 5j
 noremap <C-k> 5k
 noremap <C-l> 10l
 noremap <C-h> 10h
 
-map <C-Bslash> :NERDTreeToggle<CR>
-map <C-n> :NERDTreeFind<CR>
+map <C-Bslash> :Poplar<CR>
+
+vnoremap <Leader>h :PoiLines<CR>
+nnoremap <Leader>h :PoiLine<CR>
+nnoremap <Leader>hc :PoiClear<CR>
 
 nmap <Leader>f :Ack<Space>
+map <C-A-i> :CopilotChatOpen<CR>
 
-function! s:DiffWithSaved()
-  let filetype=&ft
-  diffthis
-  vnew | r # | normal! 1Gdd
-  diffthis
-  exe "setlocal bt=nofile bh=wipe nobl noswf ro ft=" . filetype
-endfunction
-com! DiffSaved call s:DiffWithSaved()
-
-
-noremap <C-D-i> :CopilotChatOpen<CR>
-"noremap <C-D-m> :CopilotModels<CR>
-
-let g:copilot_chat_debug = 1
-let g:github_actions_window_size = 60
-
-let g:ale_linters = {'vim': ['vinter']}
-let g:prefetch_actions = 1
+autocmd GUIEnter * simalt ~x
 vmap <leader>a <Plug>CopilotChatAddSelection
+autocmd packview_startup VimEnter * ++once if argc() == 0 && bufname() ==# '' && &buftype ==# '' && !&modified && line('$') == 1 && getline(1) ==# '' | packview#Dashboard() | endif
+g:prettyview_remote_images = 1
+
+noremap <F10> :FloatermToggle<CR>
