@@ -2,10 +2,21 @@ vim9script
 
 source $VIMRUNTIME/mswin.vim
 
+# Folder with my own plugin checkouts. Machines without it use the published plugins.
+const dev_path = expand('~')->substitute('\\', '/', 'g') .. '/Documents/GitHub'
+
+def HasWorkingCopy(repo: string): bool
+  return isdirectory(dev_path .. '/' .. fnamemodify(repo, ':t'))
+enddef
+
 # Packview plugin manager
-execute 'set runtimepath^=' .. fnameescape('C:/Users/bri/Documents/GitHub/packview.vim')
-g:packview_dev_path = 'C:/Users/bri/Documents/GitHub'
-g:packview_lock = expand('~/vimfiles/packview.json.lock')
+# Prefer the working copy. Otherwise Vim loads the one installed in
+# pack/local/start/packview.vim under ~/.vim (~/vimfiles on Windows).
+if HasWorkingCopy('packview.vim')
+  execute 'set runtimepath^=' .. fnameescape(dev_path .. '/packview.vim')
+endif
+g:packview_dev_path = dev_path
+g:packview_lock = expand(has('win32') ? '~/vimfiles/packview.json.lock' : '~/.vim/packview.json.lock')
 g:packview_plugins = [
   {repo: 'voldikss/vim-floaterm'},
   {repo: 'DanBradbury/github-actions.vim'},
@@ -37,15 +48,20 @@ g:packview_plugins = [
   {repo: 'airblade/vim-gitgutter'},
   {repo: 'DanBradbury/pland.vim'},
   {repo: 'DanBradbury/prettyview.vim'},
-  {repo: 'DanBradbury/tokyonight.vim', dev: true},
-  {repo: 'ycm/poplar.vim', dev: true},
-  {repo: 'DanBradbury/herdr.vim', dev: true},
-  {repo: 'DanBradbury/obsidian.vim', dev: true},
-  {repo: 'DanBradbury/chess.vim', dev: true},
-  {repo: 'Petesta/pureline', dev: true},
 ]
+# Load the working copy if there is one, otherwise install from GitHub
+for repo in ['DanBradbury/tokyonight.vim', 'ycm/poplar.vim', 'DanBradbury/herdr.vim']
+  add(g:packview_plugins, {repo: repo, dev: HasWorkingCopy(repo)})
+endfor
+# Not publicly readable, and one failed clone aborts the whole install, so only
+# declare these where a working copy exists
+for repo in ['DanBradbury/obsidian.vim', 'DanBradbury/chess.vim', 'Petesta/pureline']
+  if HasWorkingCopy(repo)
+    add(g:packview_plugins, {repo: repo, dev: true})
+  endif
+endfor
 
-g:obsidian_vault = 'C:/Users/bri/Documents/coding'
+g:obsidian_vault = expand('~')->substitute('\\', '/', 'g') .. '/Documents/coding'
 g:statusline_config = {
   theme: 'native',
   options: {
@@ -63,6 +79,8 @@ def ApplyPluginColors(name: string)
     execute 'colorscheme ' .. scheme
   catch /E954:/
     autocmd packview_startup VimEnter * ++once ApplyPluginColors('default')
+  catch /E185:/
+    # The theme is not installed yet, so keep the default until :PackviewInstall
   endtry
 enddef
 augroup packview_startup
@@ -74,7 +92,13 @@ augroup END
 ###############################################################################
 filetype plugin on
 au! FileType haml set noet
-set guifont=Hack_Nerd_Font_Mono:h9:cANSI:qDRAFT
+if has('win32')
+  set guifont=Hack_Nerd_Font_Mono:h9:cANSI:qDRAFT
+elseif has('gui_macvim')
+  silent! set guifont=Hack_Nerd_Font_Mono:h12
+elseif has('gui_gtk')
+  set guifont=Hack\ Nerd\ Font\ Mono\ 9
+endif
 set hidden                                                # don't unload buffer when switching away
 set exrc                                                  # enable per-directory .vimrc files
 set secure                                                # disable unsafe commands in local .vimrc files
@@ -197,9 +221,11 @@ nnoremap <Leader>hc :PoiClear<CR>
 nmap <Leader>f :Ack<Space>
 map <C-A-i> :CopilotChatOpen<CR>
 
-autocmd GUIEnter * simalt ~x
+if has('win32')
+  autocmd GUIEnter * simalt ~x
+endif
 vmap <leader>a <Plug>CopilotChatAddSelection
-autocmd packview_startup VimEnter * ++once if argc() == 0 && bufname() ==# '' && &buftype ==# '' && !&modified && line('$') == 1 && getline(1) ==# '' | packview#Dashboard() | endif
+autocmd packview_startup VimEnter * ++once if exists(':Packview') == 2 && argc() == 0 && bufname() ==# '' && &buftype ==# '' && !&modified && line('$') == 1 && getline(1) ==# '' | packview#Dashboard() | endif
 g:prettyview_remote_images = 1
 
 noremap <F10> :FloatermToggle<CR>
