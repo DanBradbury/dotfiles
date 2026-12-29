@@ -17,39 +17,41 @@ sudo mv dotfiles/goducks.vim ~/.vim/bundle/vim-airline/autoload/airline/themes/g
 3. Have fun
 
 
-vim plugins in `vimrc` with links
---------
-Active plugins, listed in the same order as `vimrc`:
+Vim plugins in `vimrc`, listed in the same order as configured:
 
-- [ale](https://github.com/DanBradbury/ale) - Asynchronous linting and fixing
-- [vim9-conversion-aid](https://github.com/ubaldot/vim9-conversion-aid) - Help convert legacy Vimscript to Vim9 script
-- [vim9-syntax](https://github.com/lacygoill/vim9-syntax) - Syntax highlighting for Vim9 script
-- [vim-boxdraw](https://github.com/jessepav/vim-boxdraw) - Draw boxes with Unicode box-drawing characters
-- [vader](https://github.com/junegunn/vader.vim) - A simple Vimscript test framework
-- [Vundle](https://github.com/VundleVim/Vundle.vim) - The plug-in manager for Vim
-- [modes.vim](https://github.com/DanBradbury/modes.vim) - Vim mode indicators
-- [github-actions.vim](https://github.com/DanBradbury/github-actions.vim) - Work with GitHub Actions from Vim
-- [copilot-chat.vim](https://github.com/DanBradbury/copilot-chat.vim) - GitHub Copilot chat in Vim
-- [vim-plan](https://github.com/DanBradbury/vim-plan) - Planning in Vim
-- [scratch](https://github.com/mtth/scratch.vim) - Unobtrusive scratch window (`:Scratch`)
-- [vim-poi](https://github.com/DanBradbury/vim-poi) - Highlight lines of code for increased visibility
-- [open-browser](https://github.com/tyru/open-browser.vim) - Open URI with favorite browser
-- [open-browser-github](https://github.com/tyru/open-browser-github.vim) - Open Github URL of current file (':OpenGithubFile')
-- [nerdcommenter](https://github.com/scrooloose/nerdcommenter) - Simplistic commenting that are "orgasmic"
-- [monokai](https://github.com/lsdr/monokai) - Monokai colorscheme
-- [solarized](https://github.com/altercation/vim-colors-solarized) - "Precision" colorscheme
-- [vim-trailing-whitespace](https://github.com/bronson/vim-trailing-whitespace) - Highlights trailing whitespace in red and provides `:FixWhitespace` to fix it
-- [csv.vim](https://github.com/chrisbra/csv.vim) - A Filetype plugin for csv
-- [tabular](https://github.com/godlygeek/tabular) - Script for text filtering and alignment
-- [ctrlp.vim](https://github.com/kien/ctrlp.vim) - Fuzzy file, buffer, mru, tag, etc, finder
-- [tagbar](https://github.com/majutsushi/tagbar) - Displays tags in a window, ordered by scope
-- [ack.vim](https://github.com/mileszs/ack.vim) - Plugin for Perl module / CLI script 'ack'
-- [ag.vim](https://github.com/rking/ag.vim) - Plugin for the_silver_searcher, 'ag', a replacement for 'ack'
-- [nerdtree](https://github.com/scrooloose/nerdtree) - A tree explorer plugin
-- [molokai](https://github.com/tomasr/molokai) - Molokai colorscheme
-- [semantic-highlight.vim](https://github.com/jaxbot/semantic-highlight.vim) - Semantic Highlighting for Vim
-- [vim-gitgutter](https://github.com/airblade/vim-gitgutter) - A Vim plugin which shows a git diff in the gutter (sign column) and stages/reverts hunks
-- [vim-test](https://github.com/vim-test/vim-test) - Run tests from Vim
-- [vim-dispatch](https://github.com/tpope/vim-dispatch) - asynchronous build and test dispatcher
-- [markdown-preview.nvim](https://github.com/iamcco/markdown-preview.nvim) - Preview Markdown in a browser
-- [vim-coffee-script](https://github.com/kchmck/vim-coffee-script) - Coffeescript support
+- [vim-floaterm](https://github.com/voldikss/vim-floaterm)
+- [github-actions.vim](https://github.com/DanBradbury/github-actions.vim)
+- [copilot-chat.vim](https://github.com/DanBradbury/copilot-chat.vim)
+- [bluloco.vim](https://github.com/DanBradbury/bluloco.vim)
+- [clever-f.vim](https://github.com/rhysd/clever-f.vim)
+- [vader.vim](https://github.com/junegunn/vader.vim)
+- [scratch.vim](https://github.com/mtth/scratch.vim)
+- [vim-airline](https://github.com/bling/vim-airline)
+- [vim-poi](https://github.com/DanBradbury/vim-poi)
+- [nerdcommenter](https://github.com/scrooloose/nerdcommenter)
+- [monokai](https://github.com/lsdr/monokai)
+- [vim-colors-solarized](https://github.com/altercation/vim-colors-solarized)
+- [vim-trailing-whitespace](https://github.com/bronson/vim-trailing-whitespace)
+- [gist-vim](https://github.com/mattn/gist-vim)
+- [nerdtree](https://github.com/scrooloose/nerdtree)
+- [molokai](https://github.com/tomasr/molokai)
+- [vim-dispatch](https://github.com/tpope/vim-dispatch)
+- [vim-abolish](https://github.com/tpope/vim-abolish)
+- [vim-endwise](https://github.com/tpope/vim-endwise)
+- [vim-eunuch](https://github.com/tpope/vim-eunuch)
+- [vim-fugitive](https://github.com/tpope/vim-fugitive)
+- [vim-repeat](https://github.com/tpope/vim-repeat)
+- [vim-speeddating](https://github.com/tpope/vim-speeddating)
+- [vim-unimpaired](https://github.com/tpope/vim-unimpaired)
+- [vim-vividchalk](https://github.com/tpope/vim-vividchalk)
+- [vim-surround](https://github.com/tpope/vim-surround)
+- [goyo.vim](https://github.com/junegunn/goyo.vim)
+- [vim-gitgutter](https://github.com/airblade/vim-gitgutter)
+- [pland.vim](https://github.com/DanBradbury/pland.vim)
+- [prettyview.vim](https://github.com/DanBradbury/prettyview.vim)
+- [tokyonight.vim](https://github.com/DanBradbury/tokyonight.vim) (local development)
+- [poplar.vim](https://github.com/ycm/poplar.vim) (local development)
+- [herdr.vim](https://github.com/DanBradbury/herdr.vim) (local development)
+- [obsidian.vim](https://github.com/DanBradbury/obsidian.vim) (local development)
+- [chess.vim](https://github.com/DanBradbury/chess.vim) (local development)
+- [pureline](https://github.com/Petesta/pureline) (local development)
